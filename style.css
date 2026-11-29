@@ -320,7 +320,7 @@ a:hover {
   justify-content: center;
   gap: 0.5rem;
   min-height: 44px;
-  padding: 0.65rem 1.35rem;
+  padding: 0.65rem 1.15rem;
   border-radius: var(--radius);
   font-family: var(--font-body);
   font-size: 0.95rem;
@@ -433,7 +433,7 @@ a:hover {
 /* Hero Section */
 .hero {
   position: relative;
-  padding: 3rem 0 0;
+  padding: 0;
   background-color: var(--surface);
   background-image:
     linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
@@ -444,27 +444,30 @@ a:hover {
 
 .hero-grid {
   display: grid;
-  gap: 2rem;
-  align-items: stretch;
-  padding-bottom: 3rem;
+  gap: 2.25rem;
+  align-items: center;
+  padding: 2.75rem 0 3rem;
 }
 
 @media (min-width: 900px) {
-  .hero {
-    padding: 4rem 0 0;
-  }
-
   .hero-grid {
-    grid-template-columns: 1.05fr 0.95fr;
+    grid-template-columns: 1.08fr 0.92fr;
     gap: 3rem;
-    padding-bottom: 3.75rem;
+    padding: 4rem 0;
   }
 }
 
+.hero-content,
+.hero-visual,
+.grid-2 > *,
+.grid-3 > *,
+.service-item > *,
+.rating-layout > * {
+  min-width: 0;
+}
+
 .hero-content {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
+  display: block;
 }
 
 .hero-promise {
@@ -490,6 +493,7 @@ a:hover {
 /* Media Frames */
 .media-frame {
   position: relative;
+  width: 100%;
   overflow: hidden;
   border-radius: var(--radius);
   border: 1px solid var(--border);
@@ -505,12 +509,9 @@ a:hover {
   aspect-ratio: 4 / 3;
 }
 
-.hero-visual .media-frame {
-  height: 100%;
-  min-height: 260px;
-}
-
 .media-frame img {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
